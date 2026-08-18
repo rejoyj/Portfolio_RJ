@@ -1,0 +1,9 @@
+/* Portrait treatment: image stays photographic while the interface supplies the sculpture. */
+.hero-object{isolation:isolate;background:#deded9}
+.hero-object::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#f5f5f1 0%,#f5f5f100 46%),linear-gradient(0deg,#090909d6 0%,#09090900 48%)}
+.hero-object::after{content:"";position:absolute;inset:0;z-index:-1;background:url('/images/rejoy-profile.jpeg') center 29%/cover no-repeat;filter:grayscale(1) contrast(1.38);mix-blend-mode:multiply;transform:scale(1.08);animation:portrait-drift 12s ease-in-out infinite}
+.hero-object .mono-orb{z-index:2;opacity:.88;mix-blend-mode:screen}.hero-object .mono-orb b{color:#111}
+.hero-object .orbital-ring,.hero-object .spark,.hero-object p{z-index:3}.hero-object p{color:#f5f5f1}
+.facts div:first-child{display:none}
+@keyframes portrait-drift{50%{transform:scale(1.15) translate(-1.5%,1%)}}
+@media(max-width:780px){.hero-object::after{background-position:center 22%}}
