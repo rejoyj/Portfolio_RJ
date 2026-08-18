@@ -1,2 +1,2 @@
-import { Menu, X } from 'lucide-react'; import { useState } from 'react';
+import React, { useState } from 'react'; import { Menu, X } from 'lucide-react';
 export default function Header(){const [open,setOpen]=useState(false); const links=['About','Work','Services','Writing','Blog','Contact']; return <header className="header"><a href="/#top" className="wordmark">R<span>J</span>.</a><nav className={open?'is-open':''}>{links.map(link=><a onClick={()=>setOpen(false)} href={`/#${link.toLowerCase()}`} key={link}>{link}</a>)}</nav><a className="header-cta" href="/#contact">Start a project <i>↗</i></a><button className="menu-btn" onClick={()=>setOpen(!open)} aria-label="Toggle menu">{open?<X/>:<Menu/>}</button></header>}
